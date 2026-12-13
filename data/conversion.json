@@ -1,0 +1,561 @@
+{
+  "corpusCommit": "736055ecb1cecf8a1a739a04ae59545ebcbd44fd",
+  "skeletonCommit": "19efb0127dc0829e390e164e9a661e62ed630a57",
+  "nreg": "2341-14",
+  "editionDate": "2026-11-28",
+  "sourceSha256": "eb134ee0ddcfbbf2c7dc6dbfc50c2d7ab06377df36506bbe954c23a2fa3d8d61",
+  "textSha256": "7899a8058e4ba6260fa2ac53ef6c291c8292073f235f9742652704da37cb5894",
+  "articleCount": 566,
+  "kinds": [
+    "imprisonment",
+    "battalion",
+    "arrest",
+    "restriction",
+    "probation",
+    "serviceRestriction",
+    "correctional",
+    "community"
+  ],
+  "rules": [
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1764,
+      "excluded": false,
+      "part": 1,
+      "point": 1,
+      "upper": "imprisonment",
+      "lower": "battalion",
+      "amount": 1,
+      "unit": "day",
+      "phrase": "один день тримання в дисциплінарному батальйоні військовослужбовців",
+      "index": 1
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1764,
+      "excluded": false,
+      "part": 1,
+      "point": 1,
+      "upper": "imprisonment",
+      "lower": "arrest",
+      "amount": 1,
+      "unit": "day",
+      "phrase": "арешту",
+      "index": 2
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1767,
+      "excluded": false,
+      "part": 1,
+      "point": 1,
+      "upper": "imprisonment",
+      "lower": "probation",
+      "amount": 2,
+      "unit": "day",
+      "phrase": "два дні пробаційного нагляду",
+      "index": 3
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1770,
+      "excluded": false,
+      "part": 1,
+      "point": 1,
+      "upper": "imprisonment",
+      "lower": "restriction",
+      "amount": 2,
+      "unit": "day",
+      "phrase": "два дні обмеження волі",
+      "index": 4
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1773,
+      "excluded": false,
+      "part": 1,
+      "point": 1,
+      "upper": "imprisonment",
+      "lower": "serviceRestriction",
+      "amount": 3,
+      "unit": "day",
+      "phrase": "три дні службового обмеження для військовослужбовців",
+      "index": 5
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1773,
+      "excluded": false,
+      "part": 1,
+      "point": 1,
+      "upper": "imprisonment",
+      "lower": "correctional",
+      "amount": 3,
+      "unit": "day",
+      "phrase": "три дні виправних робіт",
+      "index": 6
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1776,
+      "excluded": false,
+      "part": 1,
+      "point": 1,
+      "upper": "imprisonment",
+      "lower": "community",
+      "amount": 8,
+      "unit": "hour",
+      "phrase": "вісім годин громадських робіт",
+      "index": 7
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1782,
+      "excluded": false,
+      "part": 1,
+      "point": 2,
+      "upper": "battalion",
+      "lower": "restriction",
+      "amount": 2,
+      "unit": "day",
+      "phrase": "два дні обмеження волі",
+      "index": 8
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1782,
+      "excluded": false,
+      "part": 1,
+      "point": 2,
+      "upper": "arrest",
+      "lower": "restriction",
+      "amount": 2,
+      "unit": "day",
+      "phrase": "два дні обмеження волі",
+      "index": 9
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1785,
+      "excluded": false,
+      "part": 1,
+      "point": 2,
+      "upper": "battalion",
+      "lower": "serviceRestriction",
+      "amount": 3,
+      "unit": "day",
+      "phrase": "три дні службового обмеження для військовослужбовців",
+      "index": 10
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1785,
+      "excluded": false,
+      "part": 1,
+      "point": 2,
+      "upper": "arrest",
+      "lower": "serviceRestriction",
+      "amount": 3,
+      "unit": "day",
+      "phrase": "три дні службового обмеження для військовослужбовців",
+      "index": 11
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1785,
+      "excluded": false,
+      "part": 1,
+      "point": 2,
+      "upper": "battalion",
+      "lower": "correctional",
+      "amount": 3,
+      "unit": "day",
+      "phrase": "три дні виправних робіт",
+      "index": 12
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1785,
+      "excluded": false,
+      "part": 1,
+      "point": 2,
+      "upper": "arrest",
+      "lower": "correctional",
+      "amount": 3,
+      "unit": "day",
+      "phrase": "три дні виправних робіт",
+      "index": 13
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1788,
+      "excluded": false,
+      "part": 1,
+      "point": 2,
+      "upper": "battalion",
+      "lower": "probation",
+      "amount": 2,
+      "unit": "day",
+      "phrase": "два дні пробаційного нагляду",
+      "index": 14
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1788,
+      "excluded": false,
+      "part": 1,
+      "point": 2,
+      "upper": "arrest",
+      "lower": "probation",
+      "amount": 2,
+      "unit": "day",
+      "phrase": "два дні пробаційного нагляду",
+      "index": 15
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1791,
+      "excluded": false,
+      "part": 1,
+      "point": 3,
+      "upper": "restriction",
+      "lower": "serviceRestriction",
+      "amount": 3,
+      "unit": "day",
+      "phrase": "три дні службового обмеження для військовослужбовців",
+      "index": 16
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1791,
+      "excluded": false,
+      "part": 1,
+      "point": 3,
+      "upper": "restriction",
+      "lower": "correctional",
+      "amount": 3,
+      "unit": "day",
+      "phrase": "три дні виправних робіт",
+      "index": 17
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1794,
+      "excluded": false,
+      "part": 1,
+      "point": 4,
+      "upper": "restriction",
+      "lower": "community",
+      "amount": 8,
+      "unit": "hour",
+      "phrase": "вісім годин громадських робіт",
+      "index": 18
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1794,
+      "excluded": false,
+      "part": 1,
+      "point": 4,
+      "upper": "arrest",
+      "lower": "community",
+      "amount": 8,
+      "unit": "hour",
+      "phrase": "вісім годин громадських робіт",
+      "index": 19
+    },
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1797,
+      "excluded": false,
+      "part": 1,
+      "point": 5,
+      "upper": "restriction",
+      "lower": "probation",
+      "amount": 1,
+      "unit": "day",
+      "phrase": "один день пробаційного нагляду",
+      "index": 20
+    }
+  ],
+  "order": [
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1203,
+      "excluded": false,
+      "label": "1",
+      "position": 1,
+      "kind": null,
+      "phrase": "штраф"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1206,
+      "excluded": false,
+      "label": "2",
+      "position": 2,
+      "kind": null,
+      "phrase": "позбавлення військового спеціального звання рангу чину або кваліфікаційного класу"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1209,
+      "excluded": false,
+      "label": "2-1",
+      "position": 3,
+      "kind": null,
+      "phrase": "позбавлення державної нагороди україни"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1212,
+      "excluded": false,
+      "label": "3",
+      "position": 4,
+      "kind": null,
+      "phrase": "позбавлення права обіймати певні посади або займатися певною діяльністю"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1215,
+      "excluded": false,
+      "label": "4",
+      "position": 5,
+      "kind": "community",
+      "phrase": "громадські роботи"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1218,
+      "excluded": false,
+      "label": "5",
+      "position": 6,
+      "kind": "correctional",
+      "phrase": "виправні роботи"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1221,
+      "excluded": false,
+      "label": "6",
+      "position": 7,
+      "kind": "serviceRestriction",
+      "phrase": "службові обмеження для військовослужбовців"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1224,
+      "excluded": false,
+      "label": "7",
+      "position": 8,
+      "kind": null,
+      "phrase": "конфіскація майна"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1227,
+      "excluded": false,
+      "label": "7-1",
+      "position": 9,
+      "kind": "probation",
+      "phrase": "пробаційний нагляд"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1230,
+      "excluded": false,
+      "label": "8",
+      "position": 10,
+      "kind": "arrest",
+      "phrase": "арешт"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1233,
+      "excluded": false,
+      "label": "9",
+      "position": 11,
+      "kind": "restriction",
+      "phrase": "обмеження волі"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1236,
+      "excluded": false,
+      "label": "10",
+      "position": 12,
+      "kind": "battalion",
+      "phrase": "тримання в дисциплінарному батальйоні військовослужбовців"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1239,
+      "excluded": false,
+      "label": "11",
+      "position": 13,
+      "kind": "imprisonment",
+      "phrase": "позбавлення волі на певний строк"
+    },
+    {
+      "code": 510000,
+      "headingOrdinal": 1,
+      "line": 1242,
+      "excluded": false,
+      "label": "12",
+      "position": 14,
+      "kind": null,
+      "phrase": "довічне позбавлення волі"
+    }
+  ],
+  "credits": [
+    {
+      "code": 720000,
+      "headingOrdinal": 1,
+      "line": 1815,
+      "excluded": false,
+      "part": 7,
+      "amount": 3,
+      "unit": "day",
+      "upper": "imprisonment"
+    }
+  ],
+  "brokenTriangles": [
+    {
+      "upper": "imprisonment",
+      "middle": "restriction",
+      "lower": "serviceRestriction",
+      "via": 6,
+      "direct": 3
+    },
+    {
+      "upper": "imprisonment",
+      "middle": "restriction",
+      "lower": "correctional",
+      "via": 6,
+      "direct": 3
+    },
+    {
+      "upper": "imprisonment",
+      "middle": "restriction",
+      "lower": "community",
+      "via": 16,
+      "direct": 8
+    },
+    {
+      "upper": "battalion",
+      "middle": "restriction",
+      "lower": "serviceRestriction",
+      "via": 6,
+      "direct": 3
+    },
+    {
+      "upper": "battalion",
+      "middle": "restriction",
+      "lower": "correctional",
+      "via": 6,
+      "direct": 3
+    },
+    {
+      "upper": "arrest",
+      "middle": "restriction",
+      "lower": "serviceRestriction",
+      "via": 6,
+      "direct": 3
+    },
+    {
+      "upper": "arrest",
+      "middle": "restriction",
+      "lower": "correctional",
+      "via": 6,
+      "direct": 3
+    },
+    {
+      "upper": "arrest",
+      "middle": "restriction",
+      "lower": "community",
+      "via": 16,
+      "direct": 8
+    }
+  ],
+  "missingPairs": [
+    [
+      "battalion",
+      "arrest"
+    ],
+    [
+      "battalion",
+      "community"
+    ],
+    [
+      "probation",
+      "serviceRestriction"
+    ],
+    [
+      "probation",
+      "correctional"
+    ],
+    [
+      "probation",
+      "community"
+    ],
+    [
+      "serviceRestriction",
+      "correctional"
+    ],
+    [
+      "serviceRestriction",
+      "community"
+    ],
+    [
+      "correctional",
+      "community"
+    ]
+  ],
+  "againstListOrder": [
+    [
+      "arrest",
+      "restriction",
+      1782
+    ]
+  ],
+  "counts": {
+    "rule": 20,
+    "listed": 14,
+    "credit": 1,
+    "broken": 8,
+    "missing": 8
+  }
+}
