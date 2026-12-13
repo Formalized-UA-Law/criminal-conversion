@@ -37,6 +37,12 @@ EDITION_DATE = "2026-11-28"
 EXPECTED_ARTICLES = 566
 LIST_ARTICLE = (51,)
 RATIO_ARTICLE = (72,)
+JOIN_ARTICLE = (71,)
+# Part two of article 71: the two ceilings of joined imprisonment, in years.
+CEILINGS = {
+    "не повинен перевищувати п'ятнадцяти років": ("ordinary", 15),
+    "не повинен перевищувати двадцяти п'яти років": ("especiallyGrave", 25),
+}
 
 HEADING_RE = re.compile(r"^###### Стаття\s+(\d+(?:\s*-\s*\d+)*)\.?\s*(.*)$")
 SECTION_RE = re.compile(r"^#{1,5}\s+\S")
@@ -164,6 +170,7 @@ def opening_of(text: str) -> tuple[list[str], str] | None:
 
 def walk(lines: list[str]) -> dict:
     rules: list[dict] = []
+    ceilings: list[dict] = []
     order: list[dict] = []
     credits: list[dict] = []
     seen: dict[tuple[int, ...], int] = defaultdict(int)
@@ -191,11 +198,22 @@ def walk(lines: list[str]) -> dict:
         if SECTION_RE.match(line):
             key = None
             continue
-        if key not in (LIST_ARTICLE, RATIO_ARTICLE) or ordinal != 1:
+        if key not in (LIST_ARTICLE, RATIO_ARTICLE, JOIN_ARTICLE) or ordinal != 1:
             continue
         if not line.strip() or line.startswith("<a "):
             continue
         base = {"code": code_of(key), "headingOrdinal": ordinal, "line": line_no, "excluded": excluded}
+        if key == JOIN_ARTICLE:
+            started = PART_RE.match(line)
+            soft = soften(line)
+            for phrase, (name, years) in CEILINGS.items():
+                if soft.count(phrase) > 1 or (phrase in soft and not started):
+                    raise ParseError(f"line {line_no}: ceiling {phrase!r}")
+                if phrase in soft:
+                    ceilings.append(
+                        {**base, "part": int(started.group(1)), "case": name, "years": years, "phrase": phrase}
+                    )
+            continue
         numbered = POINT_RE.match(line)
         if key == LIST_ARTICLE:
             if not numbered:
@@ -250,7 +268,7 @@ def walk(lines: list[str]) -> dict:
         raise ParseError(f"heading count {headings} != {EXPECTED_ARTICLES}")
     for index, rule in enumerate(rules, 1):
         rule["index"] = index
-    return {"rules": rules, "order": order, "credits": credits, "headings": headings}
+    return {"rules": rules, "order": order, "credits": credits, "ceilings": ceilings, "headings": headings}
 
 
 def rate(rules: list[dict], upper: str, lower: str) -> int | None:
@@ -308,7 +326,7 @@ def check_against_skeleton(data: dict, skeleton: Path) -> None:
     groups: dict[int, list[dict]] = defaultdict(list)
     for article in act["articles"]:
         groups[article["code"]].append(article)
-    for record in data["rules"] + data["order"] + data["credits"]:
+    for record in data["rules"] + data["order"] + data["credits"] + data["ceilings"]:
         group = groups.get(record["code"])
         if not group or record["headingOrdinal"] != 1 or len(group) != 1:
             raise ParseError(f"line {record['line']}: code {record['code']} is not one criminal-code article")
@@ -351,6 +369,7 @@ EXPECTED_ORDER = [
 ]
 EXPECTED_LIST_LENGTH = 14
 EXPECTED_CREDITS = [(1815, 7, 3, "day", "imprisonment")]
+EXPECTED_CEILINGS = [(1740, 2, "ordinary", 15), (1740, 2, "especiallyGrave", 25)]
 EXPECTED_BROKEN = [
     ("imprisonment", "restriction", "serviceRestriction", 6, 3),
     ("imprisonment", "restriction", "correctional", 6, 3),
@@ -384,6 +403,9 @@ def check_corpus(data: dict) -> None:
     credits = [(c["line"], c["part"], c["amount"], c["unit"], c["upper"]) for c in data["credits"]]
     if credits != EXPECTED_CREDITS:
         raise ParseError(f"credits {credits}")
+    ceilings = [(c["line"], c["part"], c["case"], c["years"]) for c in data["ceilings"]]
+    if ceilings != EXPECTED_CEILINGS:
+        raise ParseError(f"ceilings {ceilings}")
     broken = [(b["upper"], b["middle"], b["lower"], b["via"], b["direct"]) for b in data["brokenTriangles"]]
     if broken != EXPECTED_BROKEN:
         raise ParseError(f"broken triangles {broken}")
@@ -439,6 +461,12 @@ def emit_lean(data: dict) -> str:
     first = find_rule(data, "imprisonment", "restriction")
     second = find_rule(data, "restriction", "serviceRestriction")
     third = find_rule(data, "imprisonment", "serviceRestriction")
+    a = first["amount"]
+    b = find_rule(data, "restriction", "correctional")["amount"]
+    d = find_rule(data, "imprisonment", "correctional")["amount"]
+    hours_b = find_rule(data, "restriction", "community")["amount"]
+    hours_d = find_rule(data, "imprisonment", "community")["amount"]
+    ceiling = {item["case"]: item["years"] for item in data["ceilings"]}
     lines = [
         "import CriminalConversion.Basic",
         "",
@@ -521,6 +549,46 @@ def emit_lean(data: dict) -> str:
         "  simp only at h1 h2 h3",
         "  omega",
         "",
+        "/-- Part two of article 71: joined imprisonment must not exceed so many years. -/",
+        f"def ordinaryCeiling : Nat := {ceiling['ordinary']}",
+        "",
+        "/-- The same where one of the offences is an especially grave crime. -/",
+        f"def especiallyGraveCeiling : Nat := {ceiling['especiallyGrave']}",
+        "",
+        "theorem ceilings_are_ordered : ordinaryCeiling < especiallyGraveCeiling := by decide",
+        "",
+        "/-- The ratios used below, as stored: imprisonment to restriction of liberty,",
+        "restriction of liberty to correctional works, imprisonment to correctional works,",
+        "and the two ratios to hours of community works. -/",
+        "theorem joining_ratios :",
+        f"    rate rules Kind.imprisonment Kind.restriction = some {a} ∧",
+        f"      rate rules Kind.restriction Kind.correctional = some {b} ∧",
+        f"      rate rules Kind.imprisonment Kind.correctional = some {d} ∧",
+        f"      rate rules Kind.restriction Kind.community = some {hours_b} ∧",
+        f"      rate rules Kind.imprisonment Kind.community = some {hours_d} := by decide",
+        "",
+        "/-- With the stored ratios, for every term of imprisonment, of restriction of",
+        "liberty and of correctional works: joining in two steps, through restriction of",
+        "liberty, counts less imprisonment than joining all three at once. Both sides",
+        "are in the same scaled unit. -/",
+        "theorem staged_joining_counts_less (i r c : Nat) (hc : 0 < c) :",
+        f"    stagedScaled {a} {b} {d} i r c < directScaled {a} {b} {d} i r c :=",
+        "  staged_is_less_when_ratios_break _ _ _ i r c (by decide) hc",
+        "",
+        "/-- The difference is one sixth of the correctional term: three parts of the",
+        "eighteen that make one unit of imprisonment on this scale. -/",
+        "theorem staged_joining_loses_a_sixth (i r c : Nat) :",
+        f"    directScaled {a} {b} {d} i r c = stagedScaled {a} {b} {d} i r c + 3 * c ∧",
+        f"      {a} * {b} * {d} = 18 := by",
+        "  refine ⟨?_, by decide⟩",
+        "  simp only [directScaled, stagedScaled]",
+        "  omega",
+        "",
+        "/-- The same for hours of community works. -/",
+        "theorem staged_joining_counts_fewer_hours (i r g : Nat) (hg : 0 < g) :",
+        f"    stagedScaled {a} {hours_b} {hours_d} i r g < directScaled {a} {hours_b} {hours_d} i r g :=",
+        "  staged_is_less_when_ratios_break _ _ _ i r g (by decide) hg",
+        "",
         "end CriminalConversion.Generated",
         "",
     ]
@@ -553,6 +621,7 @@ def build(corpus: Path, skeleton: Path) -> dict:
         "rules": parsed["rules"],
         "order": parsed["order"],
         "credits": parsed["credits"],
+        "ceilings": parsed["ceilings"],
     }
     data["brokenTriangles"] = broken_triangles(data["rules"])
     data["missingPairs"] = missing_pairs(data["rules"])
@@ -561,6 +630,7 @@ def build(corpus: Path, skeleton: Path) -> dict:
         "rule": len(data["rules"]),
         "listed": len(data["order"]),
         "credit": len(data["credits"]),
+        "ceiling": len(data["ceilings"]),
         "broken": len(data["brokenTriangles"]),
         "missing": len(data["missingPairs"]),
     }
@@ -585,6 +655,7 @@ def main() -> None:
     print(data["counts"])
     for rule in data["rules"]:
         print(f"L{rule['line']} p{rule['point']} {rule['upper']} -> {rule['amount']} {rule['unit']} {rule['lower']}")
+    print("ceilings", [(c["line"], c["case"], c["years"]) for c in data["ceilings"]])
     print("broken", [(b["upper"], b["middle"], b["lower"], b["via"], b["direct"]) for b in data["brokenTriangles"]])
     print("missing", data["missingPairs"])
     print("against", data["againstListOrder"])

@@ -452,6 +452,28 @@
       "upper": "imprisonment"
     }
   ],
+  "ceilings": [
+    {
+      "code": 710000,
+      "headingOrdinal": 1,
+      "line": 1740,
+      "excluded": false,
+      "part": 2,
+      "case": "ordinary",
+      "years": 15,
+      "phrase": "не повинен перевищувати п'ятнадцяти років"
+    },
+    {
+      "code": 710000,
+      "headingOrdinal": 1,
+      "line": 1740,
+      "excluded": false,
+      "part": 2,
+      "case": "especiallyGrave",
+      "years": 25,
+      "phrase": "не повинен перевищувати двадцяти п'яти років"
+    }
+  ],
   "brokenTriangles": [
     {
       "upper": "imprisonment",
@@ -555,6 +577,7 @@
     "rule": 20,
     "listed": 14,
     "credit": 1,
+    "ceiling": 2,
     "broken": 8,
     "missing": 8
   }

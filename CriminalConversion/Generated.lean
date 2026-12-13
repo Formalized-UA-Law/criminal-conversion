@@ -102,4 +102,44 @@ theorem no_consistent_weights (w : Kind → Nat) (hpos : 0 < w Kind.serviceRestr
   simp only at h1 h2 h3
   omega
 
+/-- Part two of article 71: joined imprisonment must not exceed so many years. -/
+def ordinaryCeiling : Nat := 15
+
+/-- The same where one of the offences is an especially grave crime. -/
+def especiallyGraveCeiling : Nat := 25
+
+theorem ceilings_are_ordered : ordinaryCeiling < especiallyGraveCeiling := by decide
+
+/-- The ratios used below, as stored: imprisonment to restriction of liberty,
+restriction of liberty to correctional works, imprisonment to correctional works,
+and the two ratios to hours of community works. -/
+theorem joining_ratios :
+    rate rules Kind.imprisonment Kind.restriction = some 2 ∧
+      rate rules Kind.restriction Kind.correctional = some 3 ∧
+      rate rules Kind.imprisonment Kind.correctional = some 3 ∧
+      rate rules Kind.restriction Kind.community = some 8 ∧
+      rate rules Kind.imprisonment Kind.community = some 8 := by decide
+
+/-- With the stored ratios, for every term of imprisonment, of restriction of
+liberty and of correctional works: joining in two steps, through restriction of
+liberty, counts less imprisonment than joining all three at once. Both sides
+are in the same scaled unit. -/
+theorem staged_joining_counts_less (i r c : Nat) (hc : 0 < c) :
+    stagedScaled 2 3 3 i r c < directScaled 2 3 3 i r c :=
+  staged_is_less_when_ratios_break _ _ _ i r c (by decide) hc
+
+/-- The difference is one sixth of the correctional term: three parts of the
+eighteen that make one unit of imprisonment on this scale. -/
+theorem staged_joining_loses_a_sixth (i r c : Nat) :
+    directScaled 2 3 3 i r c = stagedScaled 2 3 3 i r c + 3 * c ∧
+      2 * 3 * 3 = 18 := by
+  refine ⟨?_, by decide⟩
+  simp only [directScaled, stagedScaled]
+  omega
+
+/-- The same for hours of community works. -/
+theorem staged_joining_counts_fewer_hours (i r g : Nat) (hg : 0 < g) :
+    stagedScaled 2 8 8 i r g < directScaled 2 8 8 i r g :=
+  staged_is_less_when_ratios_break _ _ _ i r g (by decide) hg
+
 end CriminalConversion.Generated

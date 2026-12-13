@@ -136,6 +136,68 @@ theorem through_restriction_doubles_the_hours (days : Nat) :
   simp only [expand]
   omega
 
+/-
+Joining, articles 70 and 71.
+
+Three punishments of three kinds are joined into the strictest kind. `a` is the
+ratio of the strictest kind to the middle one, `b` of the middle one to the
+mildest, `d` of the strictest to the mildest. A term of the mildest kind `c`
+answers `c / d` of the strictest directly and `c / (a * b)` through the middle
+kind. To stay in `Nat`, both results are multiplied by `a * b * d`.
+
+The ratio is applied to terms counted in one unit. Whether a court ever joins
+in two steps is a fact outside this kernel.
+-/
+
+/-- All three joined at once, each turned into the strictest kind directly. -/
+def directScaled (a b d i r c : Nat) : Nat :=
+  a * b * d * i + b * d * r + a * b * c
+
+/-- The mildest first joined to the middle kind, the result then to the strictest. -/
+def stagedScaled (a b d i r c : Nat) : Nat :=
+  a * b * d * i + b * d * r + d * c
+
+/-- For every three terms: where the ratios multiply, the two orders of joining agree. -/
+theorem staged_is_direct_when_ratios_multiply (a b d i r c : Nat) (h : a * b = d) :
+    stagedScaled a b d i r c = directScaled a b d i r c := by
+  simp only [stagedScaled, directScaled, h]
+
+/-- For every three terms: where the direct ratio is below the product of the
+other two, joining in two steps counts less of the strictest kind. -/
+theorem staged_is_less_when_ratios_break (a b d i r c : Nat) (h : d < a * b) (hc : 0 < c) :
+    stagedScaled a b d i r c < directScaled a b d i r c := by
+  simp only [stagedScaled, directScaled]
+  exact Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_right h hc) _
+
+/-- Part four of article 71 asks for a final term above the new punishment and
+above the unserved part; part two keeps it within a ceiling. -/
+def admissible (ceiling new unserved final : Nat) : Prop :=
+  new < final ∧ unserved < final ∧ final ≤ ceiling
+
+/-- Full joining, cut at the ceiling. -/
+def fullJoining (ceiling new unserved : Nat) : Nat :=
+  min (new + unserved) ceiling
+
+/-- For every ceiling and every two terms: some final term meets parts two and
+four of article 71 exactly when both terms are below the ceiling. Where one of
+them stands at the ceiling, no term does; part four excepts that case itself,
+by absorption into a punishment set at the maximum. -/
+theorem a_final_term_exists_iff_both_are_below (ceiling new unserved : Nat) :
+    (∃ final, admissible ceiling new unserved final) ↔ new < ceiling ∧ unserved < ceiling := by
+  constructor
+  · intro ⟨final, h1, h2, h3⟩
+    exact ⟨Nat.lt_of_lt_of_le h1 h3, Nat.lt_of_lt_of_le h2 h3⟩
+  · intro ⟨h1, h2⟩
+    exact ⟨ceiling, h1, h2, Nat.le_refl _⟩
+
+/-- For every two positive terms below the ceiling, full joining cut at the
+ceiling is such a final term. -/
+theorem full_joining_is_admissible (ceiling new unserved : Nat)
+    (hn : 0 < new) (hu : 0 < unserved) (h1 : new < ceiling) (h2 : unserved < ceiling) :
+    admissible ceiling new unserved (fullJoining ceiling new unserved) := by
+  simp only [admissible, fullJoining]
+  omega
+
 /-- The test for broken triangles is not empty: it finds one in a made-up table
 and none where the ratios multiply. -/
 example :
